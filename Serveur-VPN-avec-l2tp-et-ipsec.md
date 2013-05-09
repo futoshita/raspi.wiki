@@ -213,6 +213,9 @@ redémarrer les services
 <pre><code>$ sudo /etc/init.d/xl2tpd restart
 $ sudo /etc/init.d/ipsec restart</code></pre>
 
+vérifier la configuration  
+`$ sudo ipsec verify`
+
 ## <a name="firewall"></a>sécuriser avec un firewall
 
 `$ sudo apt-get install shorewall`
