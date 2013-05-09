@@ -284,7 +284,7 @@ ajouter des règles NAT des ports 1701, 500 et 4500 vers le Rpi (192.168.1.253)
 
 * http://blog.bertelsen.co/2012/02/debian-squeeze-l2tpipsec-vpn-server.html
 * http://ubuntuforums.org/showthread.php?t=1645473
-* http://www.raspberrypi.org/phpBB3/viewtopic.php?f=36&t=31541*
+* http://www.raspberrypi.org/phpBB3/viewtopic.php?f=36&t=31541
 * http://wiki.debian.org/HowTo/shorewall
 * http://www.shorewall.net/VPNBasics.html
 * http://www.shorewall.net/IPSEC-2.6.html#RW-L2TP
