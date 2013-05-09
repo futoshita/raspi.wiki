@@ -1,4 +1,4 @@
-# Table des matières
+## Table des matières
 
 [architecture](#architecture)  
 [préparer la carte SD depuis OS X](#sdcard)  
