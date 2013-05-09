@@ -1,11 +1,21 @@
-# Configurer un Raspberry PI en serveur VPN l2tp/ipsec
+# Table des matières
 
-## architecture
+[architecture](#architecture)  
+[préparer la carte SD depuis OS X](#sdcard)  
+[se connecter au Rpi en SSH](#firstssh)  
+[configurer le système](#setup)  
+[gérer les packages](#packages)  
+[installer le serveur VPN l2tp/ipsec](#vpn)  
+[sécuriser avec un firewall](#firewall)  
+[configurer le modem](#modem)  
+[sources](#sources)  
+
+## <a name="architecture"></a>architecture
 
 <pre><code>internet -------------------------------- modem -------------------------------- Rpi
                             [IP publique]       [192.168.1.254]                  [192.168.1.253]</code></pre>
 
-## préparer la carte SD depuis OS X
+## <a name="sdcard"></a>préparer la carte SD depuis OS X
 
 lister les disques  
 `$ diskutil list`
@@ -17,27 +27,29 @@ par exemple : carte SD = `/dev/disk1`
 
 la liste des images : http://www.raspberrypi.org/downloads
 
-## se connecter au Rpi en SSH
+## <a name="firstssh"></a>se connecter au Rpi en SSH
 
 `$ ssh pi@[adresse dynamique du Rpi obtenue par DHCP]`
 
 par défaut, mot de passe du compte `pi` : `raspberry`
 
-## configurer le système
+## <a name="setup"></a>configurer le système
+
+### au premier démarrage
 
 `$ sudo raspi-config`
 
 si `configure_keyboard`, taper `setxkbmap fr` pour mettre le clavier en français
 
-## modifier le mot de passe root
+### modifier le mot de passe root
 
 `$ sudo passwd root`
 
-## installer l'éditeur de texte VIM
+### installer l'éditeur de texte VIM
 
 `$ sudo apt-get install vim`
 
-## modifier la configuration réseau pour utiliser une IP fixe
+### modifier la configuration réseau pour utiliser une IP fixe
 
 <pre><code>$ sudo vim /etc/network/interfaces
 ---------
@@ -50,33 +62,10 @@ gateway 192.168.1.254</code></pre>
 ---------
 nameserver 192.168.1.254</code></pre>
 
-## voir la liste des commandes `apt-get` exécutées
+redémarrer les services  
+`$ sudo /etc/init.d/networking restart`
 
-`$ more /var/log/apt/history.log`
-
-cet historique permet d'identifier les packages à supprimer
-
-## supprimer des packages inutiles et de leurs dépendances
-
-<pre><code>$ sudo apt-get purge --auto-remove scratch smartsim penguinspuzzle debian-reference-en dillo
-$ sudo apt-get purge --auto-remove idle3 python3-tk idle python-pygame python-tk
-$ sudo apt-get purge --auto-remove lightdm gnome-themes-standard gnome-icon-theme raspberrypi-artwork
-$ sudo apt-get purge --auto-remove omxplayer wpagui
-$ sudo apt-get purge --auto-remove gvfs-backends gvfs-fuse desktop-base lxpolkit netsurf-gtk zenity
-$ sudo apt-get purge --auto-remove xdg-utils xpdf gtk2-engines alsa-utils lxde lxtask menu-xdg gksu midori
-$ sudo apt-get purge --auto-remove xserver-xorg xinit xserver-xorg-video-fbdev
-$ sudo apt-get purge --auto-remove dbus-x11 libx11-6 libx11-data libx11-xcb1 x11-common x11-utils
-$ sudo apt-get purge --auto-remove lxde-icon-theme gconf-service gconf2-common</code></pre>
-
-## mettre à jour le système
-
-<pre><code>$ sudo apt-get update
-$ sudo apt-get upgrade</code></pre>
-
-## purger tous les packages qui ne sont plus utilisés
-`$ sudo apt-get autoremove`
-
-## configurer ssh
+### configurer ssh
 
 <pre><code>$ sudo /etc/ssh/sshd_config
 ---------
@@ -91,7 +80,32 @@ AllowUsers pi
 redémarrer le service  
 `$ sudo /etc/init.d/ssh restart`
 
-## VPN l2tp/ipsec
+## <a name="packages"></a>gérer les packages
+
+voir la liste des commandes `apt-get` exécutées  
+`$ more /var/log/apt/history.log`
+
+cet historique permet d'identifier les packages à supprimer
+
+supprimer des packages inutiles et de leurs dépendances
+<pre><code>$ sudo apt-get purge --auto-remove scratch smartsim penguinspuzzle debian-reference-en dillo
+$ sudo apt-get purge --auto-remove idle3 python3-tk idle python-pygame python-tk
+$ sudo apt-get purge --auto-remove lightdm gnome-themes-standard gnome-icon-theme raspberrypi-artwork
+$ sudo apt-get purge --auto-remove omxplayer wpagui
+$ sudo apt-get purge --auto-remove gvfs-backends gvfs-fuse desktop-base lxpolkit netsurf-gtk zenity
+$ sudo apt-get purge --auto-remove xdg-utils xpdf gtk2-engines alsa-utils lxde lxtask menu-xdg gksu midori
+$ sudo apt-get purge --auto-remove xserver-xorg xinit xserver-xorg-video-fbdev
+$ sudo apt-get purge --auto-remove dbus-x11 libx11-6 libx11-data libx11-xcb1 x11-common x11-utils
+$ sudo apt-get purge --auto-remove lxde-icon-theme gconf-service gconf2-common</code></pre>
+
+mettre à jour le système
+<pre><code>$ sudo apt-get update
+$ sudo apt-get upgrade</code></pre>
+
+purger tous les packages qui ne sont plus utilisés  
+`$ sudo apt-get autoremove`
+
+## <a name="vpn"></a> installer le serveur VPN l2tp/ipsec
 
 installer les packages  
 `$ sudo apt-get install openswan xl2tpd ppp lsof`
@@ -199,7 +213,7 @@ redémarrer les services
 <pre><code>$ sudo /etc/init.d/xl2tpd restart
 $ sudo /etc/init.d/ipsec restart</code></pre>
 
-## firewall
+## <a name="firewall"></a>sécuriser avec un firewall
 
 `$ sudo apt-get install shorewall`
 
@@ -259,11 +273,11 @@ vérifier la configuration
 redémarrer le service  
 `$ sudo /etc/init.d/shorewall restart`
 
-## configurer le modem/routeur
+## <a name="modem"></a>configurer le modem
 
 ajouter des règles NAT des ports 1701, 500 et 4500 vers le Rpi (192.168.1.253)
 
-## sources
+## <a name="sources"></a>sources
 
 * http://blog.bertelsen.co/2012/02/debian-squeeze-l2tpipsec-vpn-server.html
 * http://ubuntuforums.org/showthread.php?t=1645473
