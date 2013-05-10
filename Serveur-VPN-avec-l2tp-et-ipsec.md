@@ -80,6 +80,11 @@ AllowUsers pi
 redémarrer le service  
 `$ sudo /etc/init.d/ssh restart`
 
+### configurer le serveur de temps
+
+<pre><code>sudo apt-get install ntpdate
+sudo ntpdate -u ntp.ubuntu.com</code></pre>
+
 ## <a name="packages"></a>gérer les packages
 
 voir la liste des commandes `apt-get` exécutées  
