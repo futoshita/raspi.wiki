@@ -82,8 +82,8 @@ redémarrer le service
 
 ### configurer le serveur de temps
 
-<pre><code>sudo apt-get install ntpdate
-sudo ntpdate -u ntp.ubuntu.com</code></pre>
+<pre><code>$ sudo apt-get install ntpdate
+$ sudo ntpdate -u ntp.ubuntu.com</code></pre>
 
 ## <a name="packages"></a>gérer les packages
 
