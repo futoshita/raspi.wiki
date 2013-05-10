@@ -1,3 +1,5 @@
+Serveur VPN avec l2tp et ipsec.
+
 ## table des matières
 
 [architecture](#architecture)  
@@ -17,11 +19,11 @@
 
 ## <a name="sdcard"></a>préparer la carte SD depuis OS X
 
-lister les disques  
-`$ diskutil list`
+lister les disques
+<pre><code>$ diskutil list</code></pre>
 
-copier l'image sur la carte  
-`$ sudo dd if=[chemin de l'image] of=[carte SD] bs=1m`
+copier l'image sur la carte
+<pre><code>$ sudo dd if=[chemin de l'image] of=[carte SD] bs=1m</code></pre>
 
 par exemple : carte SD = `/dev/disk1`
 
@@ -29,7 +31,7 @@ la liste des images : http://www.raspberrypi.org/downloads
 
 ## <a name="firstssh"></a>se connecter au Rpi en SSH
 
-`$ ssh pi@[adresse dynamique du Rpi obtenue par DHCP]`
+<pre><code>$ ssh pi@[adresse dynamique du Rpi obtenue par DHCP]</code></pre>
 
 par défaut, mot de passe du compte `pi` : `raspberry`
 
@@ -37,17 +39,17 @@ par défaut, mot de passe du compte `pi` : `raspberry`
 
 ### au premier démarrage
 
-`$ sudo raspi-config`
+<pre><code>$ sudo raspi-config</code></pre>
 
 si `configure_keyboard`, taper `setxkbmap fr` pour mettre le clavier en français
 
 ### modifier le mot de passe root
 
-`$ sudo passwd root`
+<pre><code>$ sudo passwd root</code></pre>
 
 ### installer l'éditeur de texte VIM
 
-`$ sudo apt-get install vim`
+<pre><code>$ sudo apt-get install vim</code></pre>
 
 ### modifier la configuration réseau pour utiliser une IP fixe
 
@@ -62,8 +64,8 @@ gateway 192.168.1.254</code></pre>
 ---------
 nameserver 192.168.1.254</code></pre>
 
-redémarrer les services  
-`$ sudo /etc/init.d/networking restart`
+redémarrer les services
+<pre><code>$ sudo /etc/init.d/networking restart</code></pre>
 
 ### configurer ssh
 
@@ -77,8 +79,8 @@ X11Forwarding no
 AllowUsers pi
 </code></pre>
 
-redémarrer le service  
-`$ sudo /etc/init.d/ssh restart`
+redémarrer le service
+<pre><code>$ sudo /etc/init.d/ssh restart</code></pre>
 
 ### configurer le serveur de temps
 
@@ -87,8 +89,8 @@ $ sudo ntpdate -u ntp.ubuntu.com</code></pre>
 
 ## <a name="packages"></a>gérer les packages
 
-voir la liste des commandes `apt-get` exécutées  
-`$ more /var/log/apt/history.log`
+voir la liste des commandes `apt-get` exécutées
+<pre><code>$ more /var/log/apt/history.log</code></pre>
 
 cet historique permet d'identifier les packages à supprimer
 
@@ -107,15 +109,15 @@ mettre à jour le système
 <pre><code>$ sudo apt-get update
 $ sudo apt-get upgrade</code></pre>
 
-purger tous les packages qui ne sont plus utilisés  
-`$ sudo apt-get autoremove`
+purger tous les packages qui ne sont plus utilisés
+<pre><code>$ sudo apt-get autoremove</code></pre>
 
 ## <a name="vpn"></a> installer le serveur VPN l2tp/ipsec
 
-installer les packages  
-`$ sudo apt-get install openswan xl2tpd ppp lsof`
+installer les packages
+<pre><code>$ sudo apt-get install openswan xl2tpd ppp lsof</code></pre>
 
-éditer les fichiers de configuration  
+éditer les fichiers de configuration
 <pre><code>$ sudo vim /etc/ipsec.secrets
 ---------
 192.168.1.254 %any : PSK "[clé secrète]"</code></pre>
@@ -214,16 +216,16 @@ done</code></pre>
 <pre><code>$ sudo update-rc.d -f ipsec remove
 $ sudo update-rc.d ipsec defaults</code></pre>
 
-redémarrer les services  
+redémarrer les services
 <pre><code>$ sudo /etc/init.d/xl2tpd restart
 $ sudo /etc/init.d/ipsec restart</code></pre>
 
-vérifier la configuration  
-`$ sudo ipsec verify`
+vérifier la configuration
+<pre><code>$ sudo ipsec verify</code></pre>
 
 ## <a name="firewall"></a>sécuriser avec un firewall
 
-`$ sudo apt-get install shorewall`
+<pre><code>$ sudo apt-get install shorewall</code></pre>
 
 <pre><code>$ sudo vim /etc/default/shorewall
 ---------
@@ -275,11 +277,11 @@ ACCEPT          net     fw      udp     500
 ACCEPT          net     fw      udp     1701
 ACCEPT          net     fw      udp     4500</code></pre>
 
-vérifier la configuration  
-`$ sudo shorewall check`
+vérifier la configuration
+<pre><code>$ sudo shorewall check</code></pre>
 
-redémarrer le service  
-`$ sudo /etc/init.d/shorewall restart`
+redémarrer le service
+<pre><code>$ sudo /etc/init.d/shorewall restart</code></pre>
 
 ## <a name="modem"></a>configurer le modem
 
