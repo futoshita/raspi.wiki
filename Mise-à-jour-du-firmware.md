@@ -14,8 +14,7 @@ $ sudo chmod +x /usr/local/bin/rpi-update</code></pre>
 exécuter le script de mise à jour
 <pre><code>$ sudo rpi-update</code></pre>
 
-en cas de souci : http://www.sharedtutor.com/2013/04/how-to-fix-unbootable-raspberry-pi.html
-
 sources
 
- * https://github.com/Hexxeh/rpi-update
+* https://github.com/Hexxeh/rpi-update
+* http://www.sharedtutor.com/2013/04/how-to-fix-unbootable-raspberry-pi.html
