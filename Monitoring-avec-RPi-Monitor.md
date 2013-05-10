@@ -1,5 +1,3 @@
-Monitoring avec RPi-Monitor.
-
 ### installer les packages nécessaires
 
 <pre><code>$ sudo apt-get install librrds-perl libhttp-daemon-perl libhttp-daemon-ssl-perl</code></pre>
