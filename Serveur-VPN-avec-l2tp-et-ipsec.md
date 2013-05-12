@@ -41,6 +41,8 @@ par défaut, mot de passe du compte `pi` : `raspberry`
 
 <pre><code>$ sudo raspi-config</code></pre>
 
+`memory split` pour modifier l'allocation de la mémoire : choisir 16
+
 si `configure_keyboard`, taper `setxkbmap fr` pour mettre le clavier en français
 
 ### modifier le mot de passe root
