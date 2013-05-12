@@ -53,8 +53,8 @@ $ sudo update-alternatives --config editor</code></pre>
 
 ### modifier la configuration de `sudo`
 
-supprimer la ligne concernant l'utilisateur `pi`
 <pre><code>$ sudo visudo</code></pre>
+et supprimer la ligne concernant l'utilisateur `pi`
 
 ### modifier la configuration réseau pour utiliser une IP fixe
 
