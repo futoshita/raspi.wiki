@@ -51,6 +51,10 @@ par défaut, mot de passe du compte `pi` : `raspberry`
 <pre><code>$ sudo apt-get install vim
 $ sudo update-alternatives --config editor</code></pre>
 
+### modifier la configuration de `sudo`
+
+supprimer la ligne concernant l'utilisateur `pi`
+<pre><code>$ sudo visudo</code></pre>
 
 ### modifier la configuration réseau pour utiliser une IP fixe
 
