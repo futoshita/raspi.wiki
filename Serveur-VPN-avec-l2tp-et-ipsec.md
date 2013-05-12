@@ -1,5 +1,3 @@
-Serveur VPN avec l2tp et ipsec.
-
 ## table des matières
 
 [architecture](#architecture)  
