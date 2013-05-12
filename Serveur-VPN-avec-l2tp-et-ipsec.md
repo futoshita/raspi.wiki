@@ -49,7 +49,7 @@ par défaut, mot de passe du compte `pi` : `raspberry`
 ### installer l'éditeur de texte VIM
 
 <pre><code>$ sudo apt-get install vim
-sudo update-alternatives --config editor</code></pre>
+$ sudo update-alternatives --config editor</code></pre>
 
 
 ### modifier la configuration réseau pour utiliser une IP fixe
