@@ -300,3 +300,5 @@ ajouter des règles NAT des ports 1701, 500 et 4500 vers le Rpi (192.168.1.253)
 * http://wiki.debian.org/HowTo/shorewall
 * http://www.shorewall.net/VPNBasics.html
 * http://www.shorewall.net/IPSEC-2.6.html#RW-L2TP
+* https://gist.github.com/kryptek/7683862
+* http://www.linuxquestions.org/questions/linux-networking-3/problems-with-openswan-cannot-get-ipsec-l2tp-vpn-working-896600/
